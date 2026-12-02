@@ -1,4 +1,5 @@
 import type { CSSProperties, RefObject } from "react";
+import { Fragment } from "react";
 import { HERO_CONTENT, IMAGES } from "@/data/siteContent";
 
 interface HeroSectionProps {
@@ -9,19 +10,21 @@ interface HeroSectionProps {
 }
 
 function renderRevealWords(text: string, startIndex: number, stepMs = 45) {
-  return text.split(" ").map((word, index) => (
-    <span
-      key={`${word}-${startIndex + index}`}
-      className="word-reveal"
-      style={
-        {
-          "--wd": `${(startIndex + index) * stepMs}ms`,
-        } as CSSProperties
-      }
-    >
-      {word}
-      {" "}
-    </span>
+  const words = text.split(" ");
+  return words.map((word, index) => (
+    <Fragment key={`${word}-${startIndex + index}`}>
+      <span
+        className="word-reveal"
+        style={
+          {
+            "--wd": `${(startIndex + index) * stepMs}ms`,
+          } as CSSProperties
+        }
+      >
+        {word}
+      </span>
+      {index < words.length - 1 ? " " : ""}
+    </Fragment>
   ));
 }
 
