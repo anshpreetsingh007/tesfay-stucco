@@ -3,9 +3,12 @@ import StuccoShowcase from "@/components/StuccoShowcase";
 
 export default function HomePage() {
   return (
-    <main>
-      <Navbar />
-      <StuccoShowcase />
-    </main>
+    <>
+      <div className="stucco-backdrop" aria-hidden="true" />
+      <main>
+        <Navbar />
+        <StuccoShowcase />
+      </main>
+    </>
   );
 }
