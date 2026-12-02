@@ -54,8 +54,12 @@ export default function AboutSection() {
   return (
     <section id="about">
       <div className="stage">
-        <h2 className="t">{ABOUT_CONTENT.heading}</h2>
-        <p className="lead">{ABOUT_CONTENT.lead}</p>
+        <h2 className="t" data-reveal="">
+          {ABOUT_CONTENT.heading}
+        </h2>
+        <p className="lead" data-reveal="">
+          {ABOUT_CONTENT.lead}
+        </p>
         <div id="cf" ref={carouselRef}>
           {ABOUT_CONTENT.carouselImages.map((src, index) => (
             <div

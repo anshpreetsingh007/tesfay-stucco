@@ -33,10 +33,19 @@ export interface ProjectSlide {
 
 export const IMAGES = {
   logo: "/images/logo.jpg",
-  hero: "/images/hero.jpg",
-  warehouse: "/images/work-warehouse.jpg",
-  commercial: "/images/work-commercial.jpg",
-  door: "/images/work-door.jpg",
+  stuccoBg: "/images/stucco-bg.jpg",
+  hero: "/images/hero-twilight.jpg",
+  warehouseBays: "/images/hero.jpg",
+  workCommercial: "/images/work-commercial.jpg",
+  workDoor: "/images/work-door.jpg",
+  trowelFinish: "/images/trowel-finish.jpg",
+  stuccoTexture: "/images/stucco-texture.jpg",
+  sheathingScaffold: "/images/sheathing-scaffold-enhanced.jpg",
+  multiunitProgress: "/images/multiunit-progress-enhanced.jpg",
+  multiunitFinished: "/images/multiunit-finished-enhanced.jpg",
+  multiunitCorner: "/images/multiunit-corner-enhanced.jpg",
+  commercialWinter: "/images/commercial-winter-enhanced.jpg",
+  retailPlaza: "/images/retail-plaza.jpg",
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
@@ -89,20 +98,17 @@ export const ABOUT_CONTENT = {
   heading: "Stucco done right, from prep to finish.",
   lead: "Tesfay Stucco works on warehouses, commercial buildings and homes across Calgary and area.",
   carouselImages: [
-    IMAGES.warehouse,
-    IMAGES.commercial,
-    IMAGES.door,
-    IMAGES.warehouse,
-    IMAGES.commercial,
-    IMAGES.door,
-    IMAGES.warehouse,
-    IMAGES.commercial,
-    IMAGES.door,
-    IMAGES.warehouse,
-    IMAGES.commercial,
-    IMAGES.door,
-    IMAGES.warehouse,
-    IMAGES.commercial,
+    IMAGES.retailPlaza,
+    IMAGES.multiunitFinished,
+    IMAGES.trowelFinish,
+    IMAGES.commercialWinter,
+    IMAGES.workDoor,
+    IMAGES.sheathingScaffold,
+    IMAGES.multiunitCorner,
+    IMAGES.stuccoTexture,
+    IMAGES.workCommercial,
+    IMAGES.multiunitProgress,
+    IMAGES.warehouseBays,
   ],
   facts: [
     { title: "Commercial", subtitle: "Warehouses and multi-unit" },
@@ -139,22 +145,22 @@ export const VALUES_CONTENT = {
     {
       title: "Prepared surfaces",
       description: "A good finish starts with the wall underneath.",
-      image: IMAGES.warehouse,
+      image: IMAGES.sheathingScaffold,
     },
     {
       title: "Clean lines",
       description: "Sharp edges around doors, windows and joints.",
-      image: IMAGES.door,
+      image: IMAGES.workDoor,
     },
     {
-      title: "Clear communication",
-      description: "You know what’s happening and when.",
-      image: IMAGES.commercial,
+      title: "Hand-finished craft",
+      description: "Consistent trowel work from base coat to texture.",
+      image: IMAGES.trowelFinish,
     },
     {
       title: "Weather-ready",
       description: "Finishes chosen to handle Alberta seasons.",
-      image: IMAGES.warehouse,
+      image: IMAGES.stuccoTexture,
     },
   ] satisfies ValueStep[],
 };
@@ -163,8 +169,8 @@ export const BEFORE_AFTER_CONTENT = {
   heading: "From sheathing to finish",
   beforeLabel: "In progress",
   afterLabel: "Finished",
-  beforeImage: IMAGES.commercial,
-  afterImage: IMAGES.warehouse,
+  beforeImage: IMAGES.multiunitProgress,
+  afterImage: IMAGES.multiunitFinished,
 } as const;
 
 export const PROJECTS_CONTENT = {
@@ -172,21 +178,24 @@ export const PROJECTS_CONTENT = {
   slides: [
     {
       number: "01",
-      title: "Warehouse bays",
-      description: "Brown and white stucco across a row of overhead-door bays.",
-      image: IMAGES.warehouse,
+      title: "Multi-unit residential",
+      description:
+        "Clean white and charcoal stucco across a four-storey build.",
+      image: IMAGES.multiunitCorner,
     },
     {
       number: "02",
-      title: "Two-storey commercial building",
-      description: "Stucco around the glazing, finished in brown and white.",
-      image: IMAGES.commercial,
+      title: "Two-storey commercial centre",
+      description:
+        "Crisp white, charcoal and terracotta accents built for Calgary winters.",
+      image: IMAGES.commercialWinter,
     },
     {
       number: "03",
-      title: "Door surround",
-      description: "Clean stucco edges around an overhead door.",
-      image: IMAGES.door,
+      title: "Retail plaza facade",
+      description:
+        "Dark textured stucco columns with sharp architectural reveals.",
+      image: IMAGES.retailPlaza,
     },
   ] satisfies ProjectSlide[],
 };
@@ -195,7 +204,7 @@ export const CONTACT_CONTENT = {
   heading: "Ready to finish your wall?",
   ctaLabel: "Request a quote",
   email: "info@example.com",
-  backgroundImage: IMAGES.warehouse,
+  backgroundImage: IMAGES.workCommercial,
 } as const;
 
 export const FOOTER_CONTENT = {

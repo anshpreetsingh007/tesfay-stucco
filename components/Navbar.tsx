@@ -31,7 +31,10 @@ export default function Navbar() {
           </a>
         ))}
         <a className="cta" href={HERO_CONTENT.ctaHref}>
-          {HERO_CONTENT.ctaLabel}
+          <span>{HERO_CONTENT.ctaLabel}</span>
+          <span className="btn-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
     </nav>

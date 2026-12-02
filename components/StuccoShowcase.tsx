@@ -21,10 +21,6 @@ function progress(el: HTMLElement) {
   return clamp01(-r.top / Math.max(1, r.height - window.innerHeight));
 }
 
-function easeOutQuart(t: number) {
-  return 1 - Math.pow(1 - t, 4);
-}
-
 function smoothstep(t: number) {
   return t * t * (3 - 2 * t);
 }
@@ -39,9 +35,6 @@ export default function StuccoShowcase() {
   const wordsBarRef = useRef<HTMLSpanElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const timelineFillRef = useRef<HTMLDivElement>(null);
-  const baRef = useRef<HTMLElement>(null);
-  const bforeRef = useRef<HTMLDivElement>(null);
-  const bdivRef = useRef<HTMLSpanElement>(null);
   const projRef = useRef<HTMLElement>(null);
 
   const [activeProject, setActiveProject] = useState(0);
@@ -57,7 +50,6 @@ export default function StuccoShowcase() {
       hero: 0,
       words: 0,
       timeline: 0,
-      ba: 0,
     };
 
     let initialized = false;
@@ -73,7 +65,6 @@ export default function StuccoShowcase() {
 
     const readTargets = () => {
       const hero = heroRef.current ? progress(heroRef.current) : 0;
-      const ba = baRef.current ? progress(baRef.current) : 0;
 
       let words = 0;
       if (wordsRef.current) {
@@ -90,7 +81,7 @@ export default function StuccoShowcase() {
         );
       }
 
-      return { hero, words, timeline, ba };
+      return { hero, words, timeline };
     };
 
     const applyFrame = () => {
@@ -101,26 +92,25 @@ export default function StuccoShowcase() {
       const wp = wpRef.current;
       const tl = timelineRef.current;
       const tf = timelineFillRef.current;
-      const ba = baRef.current;
-      const bf = bforeRef.current;
-      const bd = bdivRef.current;
       const pj = projRef.current;
 
       if (hero && hi && h1 && h2) {
         const p = state.hero;
-        const e = easeOutQuart(clamp01(p / 0.54));
-        const ins = 1 - e;
-        hi.style.clipPath = `inset(${ins * 16}% ${ins * 20}% round ${ins * 28}px)`;
-        hi.style.transform = `scale(${1 + ins * 0.12})`;
+        const exitInset = smoothstep(clamp01((p - 0.72) / 0.28));
+        hi.style.clipPath = `inset(${exitInset * 3.5}% ${exitInset * 3.5}% round ${exitInset * 24}px)`;
+        hi.style.transform = `scale(${1.05 - smoothstep(clamp01(p / 0.85)) * 0.05})`;
 
-        const f = smoothstep(clamp01((p - 0.36) / 0.18));
+        const f = smoothstep(clamp01((p - 0.14) / 0.26));
         h1.style.opacity = String(1 - f);
-        h1.style.transform = `translateY(${-f * 52}px) scale(${1 - f * 0.07})`;
+        h1.style.transform = `translateY(${-f * 48}px) scale(${1 - f * 0.05})`;
+        h1.style.filter = f > 0.01 ? `blur(${(f * 8).toFixed(2)}px)` : "none";
 
-        const a = smoothstep(clamp01((p - 0.58) / 0.18));
-        const b = smoothstep(clamp01((p - 0.9) / 0.1));
+        const a = smoothstep(clamp01((p - 0.42) / 0.22));
+        const b = smoothstep(clamp01((p - 0.86) / 0.14));
         h2.style.opacity = String(a * (1 - b));
-        h2.style.transform = `translateY(${(1 - a) * 44}px)`;
+        h2.style.transform = `translateY(${(1 - a) * 38}px)`;
+        h2.style.filter =
+          a < 0.99 ? `blur(${((1 - a) * 8).toFixed(2)}px)` : "none";
       }
 
       if (wp) {
@@ -147,12 +137,6 @@ export default function StuccoShowcase() {
             items[i].getBoundingClientRect().top < threshold,
           );
         }
-      }
-
-      if (ba && bf && bd) {
-        const s = easeOutQuart(clamp01((state.ba - 0.1) / 0.8));
-        bf.style.clipPath = `inset(0 ${s * 100}% 0 0)`;
-        bd.style.left = `${100 - s * 100}%`;
       }
 
       if (pj) {
@@ -188,7 +172,6 @@ export default function StuccoShowcase() {
         state.hero = targets.hero;
         state.words = targets.words;
         state.timeline = targets.timeline;
-        state.ba = targets.ba;
         initialized = true;
         applyFrame();
         rafId = 0;
@@ -199,20 +182,17 @@ export default function StuccoShowcase() {
       state.hero += (targets.hero - state.hero) * factor;
       state.words += (targets.words - state.words) * factor;
       state.timeline += (targets.timeline - state.timeline) * factor;
-      state.ba += (targets.ba - state.ba) * factor;
 
       const settled =
         !wheelActive &&
         Math.abs(targets.hero - state.hero) < EPSILON &&
         Math.abs(targets.words - state.words) < EPSILON &&
-        Math.abs(targets.timeline - state.timeline) < EPSILON &&
-        Math.abs(targets.ba - state.ba) < EPSILON;
+        Math.abs(targets.timeline - state.timeline) < EPSILON;
 
       if (settled) {
         state.hero = targets.hero;
         state.words = targets.words;
         state.timeline = targets.timeline;
-        state.ba = targets.ba;
         applyFrame();
         rafId = 0;
         lastTime = 0;
@@ -262,6 +242,22 @@ export default function StuccoShowcase() {
       }
     };
 
+    const revealTargets = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]"),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+    );
+    for (const el of revealTargets) observer.observe(el);
+
     wake();
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("pointerdown", cancelWheel, { passive: true });
@@ -271,6 +267,7 @@ export default function StuccoShowcase() {
     window.addEventListener("resize", wake);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("pointerdown", cancelWheel);
@@ -297,11 +294,7 @@ export default function StuccoShowcase() {
       <AboutSection />
       <ServicesSection />
       <ValuesTimeline timelineRef={timelineRef} fillRef={timelineFillRef} />
-      <BeforeAfterSection
-        sectionRef={baRef}
-        beforeRef={bforeRef}
-        dividerRef={bdivRef}
-      />
+      <BeforeAfterSection />
       <ProjectsShowcase sectionRef={projRef} activeIndex={activeProject} />
       <ContactSection />
       <Footer />

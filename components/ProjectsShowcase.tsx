@@ -16,7 +16,9 @@ export default function ProjectsShowcase({
   return (
     <>
       <section className="proj-intro">
-        <h2 className="t">{PROJECTS_CONTENT.introHeading}</h2>
+        <h2 className="t" data-reveal="">
+          {PROJECTS_CONTENT.introHeading}
+        </h2>
       </section>
       <section id="proj" ref={sectionRef}>
         <div className="stage">

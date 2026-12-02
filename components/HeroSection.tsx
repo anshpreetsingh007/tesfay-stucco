@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { HERO_CONTENT, IMAGES } from "@/data/siteContent";
 
 interface HeroSectionProps {
@@ -8,12 +8,34 @@ interface HeroSectionProps {
   secondaryRef: RefObject<HTMLDivElement | null>;
 }
 
+function renderRevealWords(text: string, startIndex: number, stepMs = 45) {
+  return text.split(" ").map((word, index) => (
+    <span
+      key={`${word}-${startIndex + index}`}
+      className="word-reveal"
+      style={
+        {
+          "--wd": `${(startIndex + index) * stepMs}ms`,
+        } as CSSProperties
+      }
+    >
+      {word}
+      {" "}
+    </span>
+  ));
+}
+
 export default function HeroSection({
   sectionRef,
   imageRef,
   primaryRef,
   secondaryRef,
 }: HeroSectionProps) {
+  const tagWords = HERO_CONTENT.tag.split(" ").length;
+  const topWords = HERO_CONTENT.headlineTop.split(" ").length;
+  const bottomWords = HERO_CONTENT.headlineBottom.split(" ").length;
+  const subStart = tagWords + topWords + bottomWords;
+
   return (
     <section id="hero" ref={sectionRef}>
       <div className="stage">
@@ -24,15 +46,32 @@ export default function HeroSection({
           style={{ backgroundImage: `url(${IMAGES.hero})` }}
         />
         <div className="h" id="h1" ref={primaryRef}>
-          <span className="tag">{HERO_CONTENT.tag}</span>
+          <div className="tag-wrap">
+            <span className="tag-line tag-line-l" aria-hidden="true" />
+            <span className="tag">
+              {renderRevealWords(HERO_CONTENT.tag, 0, 45)}
+            </span>
+            <span className="tag-line tag-line-r" aria-hidden="true" />
+          </div>
           <h1>
-            {HERO_CONTENT.headlineTop}
+            <span className="h1-primary">
+              {renderRevealWords(HERO_CONTENT.headlineTop, tagWords, 65)}
+            </span>
             <br />
-            {HERO_CONTENT.headlineBottom}
+            <span className="h1-accent">
+              {renderRevealWords(
+                HERO_CONTENT.headlineBottom,
+                tagWords + topWords,
+                65,
+              )}
+            </span>
           </h1>
-          <p>{HERO_CONTENT.subtitle}</p>
-          <a className="btn" href={HERO_CONTENT.ctaHref}>
-            {HERO_CONTENT.ctaLabel}
+          <p>{renderRevealWords(HERO_CONTENT.subtitle, subStart, 36)}</p>
+          <a className="btn btn-hero" href={HERO_CONTENT.ctaHref}>
+            <span>{HERO_CONTENT.ctaLabel}</span>
+            <span className="btn-arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         </div>
         <div className="h" id="h2" ref={secondaryRef}>

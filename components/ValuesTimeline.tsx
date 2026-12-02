@@ -12,7 +12,9 @@ export default function ValuesTimeline({
 }: ValuesTimelineProps) {
   return (
     <section id="values" className="pad">
-      <h2 className="t values-heading">{VALUES_CONTENT.heading}</h2>
+      <h2 className="t values-heading" data-reveal="">
+        {VALUES_CONTENT.heading}
+      </h2>
       <div id="tl" ref={timelineRef}>
         <div id="tf" ref={fillRef} />
         {VALUES_CONTENT.items.map((item) => (
