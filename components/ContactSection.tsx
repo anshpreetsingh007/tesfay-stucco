@@ -21,7 +21,7 @@ const INITIAL_FORM: FormState = {
   name: "",
   email: "",
   phone: "",
-  serviceType: "",
+  serviceType: PROJECT_TYPES[0],
   location: "",
   details: "",
 };
@@ -116,11 +116,69 @@ export default function ContactSection() {
     >
       <div className="contact-inner">
         <div className="contact-copy">
-          <h2 data-reveal="">{CONTACT_CONTENT.heading}</h2>
-          <div className="contact-rule" aria-hidden="true" />
+          <div className="contact-eyebrow">Our Stucco Services</div>
+          <h2 data-reveal="">
+            Tell us about your project and we’ll follow up with an{" "}
+            <span className="contact-accent">estimate.</span>
+          </h2>
           <p className="contact-sub">
-            Tell us about your project and we’ll follow up with an estimate.
+            Quality stucco finishes for lasting beauty in Calgary and
+            surrounding areas.
           </p>
+          <div className="contact-trust">
+            <div className="trust-item">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>Quality Workmanship</span>
+            </div>
+            <div className="trust-item">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5 9.5V20h14V9.5" />
+                <path d="M9.5 20v-6h5v6" />
+              </svg>
+              <span>Residential &amp; Commercial</span>
+            </div>
+            <div className="trust-item">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Calgary &amp; Surrounding Areas</span>
+            </div>
+          </div>
         </div>
 
         <div className="quote-card">
@@ -154,6 +212,9 @@ export default function ContactSection() {
             </div>
           ) : (
             <form className="quote-form" onSubmit={handleSubmit} noValidate>
+              <h3 className="quote-title">
+                Request a <span>quote</span>
+              </h3>
               <label className="quote-field">
                 <span className="quote-label">Project type</span>
                 <div className="quote-select-wrap">

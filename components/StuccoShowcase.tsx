@@ -58,10 +58,10 @@ export default function StuccoShowcase() {
     let wheelActive = false;
     let targetY = window.scrollY;
     let currentY = window.scrollY;
-    const DAMP_SPEED = 2.8;
-    const WHEEL_SPEED = 5.2;
-    const WHEEL_SCALE = 0.55;
-    const EPSILON = 0.00018;
+    const DAMP_SPEED = 7.5;
+    const WHEEL_SPEED = 11;
+    const WHEEL_SCALE = 0.95;
+    const EPSILON = 0.00025;
 
     const readTargets = () => {
       const hero = heroRef.current ? progress(heroRef.current) : 0;
@@ -69,8 +69,8 @@ export default function StuccoShowcase() {
       let words = 0;
       if (wordsRef.current) {
         const wr = wordsRef.current.getBoundingClientRect();
-        const span = Math.max(1, wr.height - window.innerHeight * 0.45);
-        words = clamp01((window.innerHeight * 0.65 - wr.top) / span);
+        const span = Math.max(1, wr.height - window.innerHeight * 0.35);
+        words = clamp01((window.innerHeight * 0.72 - wr.top) / span);
       }
 
       let timeline = 0;

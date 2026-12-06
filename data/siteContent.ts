@@ -13,9 +13,19 @@ export interface FactItem {
   subtitle: string;
 }
 
+export type ServiceIconName =
+  | "home"
+  | "building"
+  | "wrench"
+  | "palette"
+  | "crown";
+
 export interface ServiceItem {
   title: string;
   description: string;
+  image: string;
+  icon: ServiceIconName;
+  href: string;
 }
 
 export interface ValueStep {
@@ -68,29 +78,27 @@ export const HERO_CONTENT = {
 
 export const PROMISE_CONTENT = {
   eyebrow: "Our Craft · Calgary, Alberta",
-  pillars: ["Substrate Prep", "Base & Mesh", "Finish Coat"],
+  pillars: [
+    "Residential & Commercial",
+    "Quality Workmanship",
+    "Calgary & Surrounding Areas",
+  ],
+  primaryCta: {
+    label: "Request a Free Quote",
+    href: "#contact",
+  },
+  secondaryCta: {
+    label: "Explore Our Services",
+    href: "#services",
+  },
   words: [
     { text: "Every" },
     { text: "wall" },
-    { text: "is" },
+    { text: "deserves" },
     { text: "a" },
-    { text: "promise.", accent: true },
-    { text: "We" },
-    { text: "prepare" },
-    { text: "it," },
-    { text: "coat" },
-    { text: "it," },
-    { text: "and" },
-    { text: "finish" },
-    { text: "it" },
-    { text: "so" },
-    { text: "it" },
-    { text: "keeps" },
-    { text: "looking" },
-    { text: "sharp," },
-    { text: "season", accent: true },
-    { text: "after", accent: true },
-    { text: "season.", accent: true },
+    { text: "finish", accent: true },
+    { text: "that", accent: true },
+    { text: "lasts.", accent: true },
   ] satisfies PromiseWord[],
 };
 
@@ -118,23 +126,44 @@ export const ABOUT_CONTENT = {
 };
 
 export const SERVICES_CONTENT = {
-  heading: "Built around your wall.",
+  headingPrefix: "Our",
+  headingAccent: "Services",
+  subtitle: "Built around your wall.",
   items: [
     {
-      title: "Commercial stucco",
-      description: "Warehouses, retail and multi-unit buildings.",
+      title: "Residential Stucco",
+      description: "Beautiful, durable finishes for your home.",
+      image: "/images/services/residential.jpg",
+      icon: "home",
+      href: "#contact",
     },
     {
-      title: "Residential stucco",
-      description: "New builds and full re-coats for homes.",
+      title: "Commercial Stucco",
+      description: "Professional solutions for businesses.",
+      image: "/images/services/commercial.jpg",
+      icon: "building",
+      href: "#contact",
     },
     {
-      title: "Repairs and patching",
-      description: "Cracks, damage and matched textures.",
+      title: "Repairs & Patching",
+      description: "Restore and protect your stucco.",
+      image: "/images/services/repairs.jpg",
+      icon: "wrench",
+      href: "#contact",
     },
     {
-      title: "Colour and texture",
-      description: "Finishes chosen to suit the building.",
+      title: "Colour & Texture Options",
+      description: "Endless styles to match your vision.",
+      image: "/images/services/colours-textures.jpg",
+      icon: "palette",
+      href: "#contact",
+    },
+    {
+      title: "Custom Stucco Solutions",
+      description: "Tailored to your unique needs.",
+      image: "/images/services/custom-trim.jpg",
+      icon: "crown",
+      href: "#contact",
     },
   ] satisfies ServiceItem[],
 };
