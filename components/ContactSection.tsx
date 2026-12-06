@@ -1,6 +1,113 @@
-import { CONTACT_CONTENT } from "@/data/siteContent";
+"use client";
+
+import { useState } from "react";
+import { CONTACT_CONTENT, SERVICES_CONTENT } from "@/data/siteContent";
+
+const PROJECT_TYPES = [
+  ...SERVICES_CONTENT.items.map((item) => item.title),
+  "Other",
+];
+
+interface FormState {
+  name: string;
+  email: string;
+  phone: string;
+  serviceType: string;
+  location: string;
+  details: string;
+}
+
+const INITIAL_FORM: FormState = {
+  name: "",
+  email: "",
+  phone: "",
+  serviceType: "",
+  location: "",
+  details: "",
+};
 
 export default function ContactSection() {
+  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const updateField = <K extends keyof FormState>(
+    key: K,
+    value: FormState[K],
+  ) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (error) setError(null);
+  };
+
+  const buildMailtoHref = () => {
+    const projectLabel = form.serviceType || "General inquiry";
+    const subject = encodeURIComponent(
+      `Quote Request (${projectLabel}) - ${form.name || "New Inquiry"}`,
+    );
+    const body = encodeURIComponent(
+      [
+        `Name: ${form.name}`,
+        `Email: ${form.email}`,
+        form.phone ? `Phone: ${form.phone}` : null,
+        `Project Type: ${projectLabel}`,
+        form.location ? `Location: ${form.location}` : null,
+        "",
+        "Project Details:",
+        form.details,
+      ]
+        .filter((line) => line !== null)
+        .join("\n"),
+    );
+    return `mailto:${CONTACT_CONTENT.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (submitting) return;
+
+    if (!form.serviceType) {
+      setError("Please select a project type.");
+      return;
+    }
+
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        referenceId?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setError(
+          data.error ||
+            "Could not send your request. Please check your details.",
+        );
+        return;
+      }
+
+      setSubmittedRef(data.referenceId || "RECEIVED");
+    } catch {
+      setError("Network error while sending. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleReset = () => {
+    setForm(INITIAL_FORM);
+    setSubmittedRef(null);
+    setError(null);
+  };
+
   return (
     <section
       id="contact"
@@ -8,14 +115,163 @@ export default function ContactSection() {
       style={{ backgroundImage: `url(${CONTACT_CONTENT.backgroundImage})` }}
     >
       <div className="contact-inner">
-        <h2 data-reveal="">{CONTACT_CONTENT.heading}</h2>
-        <div className="contact-rule" aria-hidden="true" />
-        <a className="btn btn-light" href={`mailto:${CONTACT_CONTENT.email}`}>
-          <span>{CONTACT_CONTENT.ctaLabel}</span>
-          <span className="btn-arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
+        <div className="contact-copy">
+          <h2 data-reveal="">{CONTACT_CONTENT.heading}</h2>
+          <div className="contact-rule" aria-hidden="true" />
+          <p className="contact-sub">
+            Tell us about your project and we’ll follow up with an estimate.
+          </p>
+        </div>
+
+        <div className="quote-card">
+          {submittedRef ? (
+            <div className="quote-success" role="status">
+              <div className="quote-badge" aria-hidden="true">
+                ✓
+              </div>
+              <h3>Quote request received</h3>
+              <p>
+                Thanks, <strong>{form.name}</strong>. We’ve logged your{" "}
+                <strong>{form.serviceType.toLowerCase()}</strong> inquiry (Ref:{" "}
+                <code>{submittedRef}</code>) and will respond to{" "}
+                <strong>{form.email}</strong>.
+              </p>
+              <div className="quote-success-actions">
+                <a className="btn quote-submit" href={buildMailtoHref()}>
+                  <span>Open in email app</span>
+                  <span className="btn-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  className="quote-reset"
+                  onClick={handleReset}
+                >
+                  Send another request
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form className="quote-form" onSubmit={handleSubmit} noValidate>
+              <label className="quote-field">
+                <span className="quote-label">Project type</span>
+                <div className="quote-select-wrap">
+                  <select
+                    name="serviceType"
+                    value={form.serviceType}
+                    onChange={(e) => updateField("serviceType", e.target.value)}
+                    className={form.serviceType ? "" : "is-placeholder"}
+                    required
+                  >
+                    <option value="" disabled>
+                      Select a project type
+                    </option>
+                    {PROJECT_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                  <svg
+                    className="quote-chevron"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </label>
+
+              <label className="quote-field">
+                <span className="quote-label">Name</span>
+                <input
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your full name"
+                  required
+                  value={form.name}
+                  onChange={(e) => updateField("name", e.target.value)}
+                />
+              </label>
+
+              <label className="quote-field">
+                <span className="quote-label">Email</span>
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  required
+                  value={form.email}
+                  onChange={(e) => updateField("email", e.target.value)}
+                />
+              </label>
+
+              <label className="quote-field">
+                <span className="quote-label">Phone (optional)</span>
+                <input
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  placeholder="(403) 123-4567"
+                  value={form.phone}
+                  onChange={(e) => updateField("phone", e.target.value)}
+                />
+              </label>
+
+              <label className="quote-field">
+                <span className="quote-label">Location (optional)</span>
+                <input
+                  type="text"
+                  name="location"
+                  placeholder="Calgary, Alberta"
+                  value={form.location}
+                  onChange={(e) => updateField("location", e.target.value)}
+                />
+              </label>
+
+              <label className="quote-field">
+                <span className="quote-label">Project details</span>
+                <textarea
+                  name="details"
+                  rows={3}
+                  required
+                  placeholder="Tell us about your project..."
+                  value={form.details}
+                  onChange={(e) => updateField("details", e.target.value)}
+                />
+              </label>
+
+              {error && (
+                <p className="quote-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="btn quote-submit"
+                disabled={submitting}
+              >
+                <span>
+                  {submitting ? "Sending request…" : CONTACT_CONTENT.ctaLabel}
+                </span>
+                <span className="btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );
