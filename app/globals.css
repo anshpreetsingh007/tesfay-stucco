@@ -382,7 +382,10 @@ a:focus-visible,
 .stage {
   position: sticky;
   top: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -400,6 +403,8 @@ a:focus-visible,
 #heroimg {
   position: absolute;
   inset: 0;
+  height: 100%;
+  background-size: cover;
   background-position: 36% 52%;
   will-change: transform, clip-path;
 }
@@ -1792,9 +1797,6 @@ footer span {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (height: 100svh) {
-    .stage {
-      height: 100svh;
-    }
     #bframe {
       height: 58svh;
     }
@@ -2241,6 +2243,19 @@ footer span {
 .service-hero-card {
   padding: 16px;
   border-radius: 26px;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    background 0.3s ease;
+}
+
+.service-hero-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.16);
 }
 
 .service-hero-media {
@@ -2257,6 +2272,13 @@ footer span {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: translateY(var(--hero-shift, 0px)) scale(var(--hero-scale, 1));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.service-hero-card:hover .service-hero-media img {
+  transform: translateY(var(--hero-shift, 0px)) scale(1.045);
 }
 
 .service-hero-card-meta {
@@ -2325,11 +2347,125 @@ footer span {
   gap: 20px;
 }
 
+.service-reveal-slot {
+  display: flex;
+}
+
+.service-reveal-slot > * {
+  width: 100%;
+}
+
 .service-feature-card,
 .service-process-card,
 .service-spec-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
   padding: 24px;
   border-radius: 22px;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease,
+    background 0.3s ease;
+}
+
+.service-feature-card::after,
+.service-process-card::after,
+.service-spec-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(229, 177, 67, 0.85),
+    transparent
+  );
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition:
+    opacity 0.32s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.service-feature-card:hover,
+.service-process-card:hover,
+.service-spec-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.16);
+}
+
+.service-feature-card:hover::after,
+.service-process-card:hover::after,
+.service-spec-card:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@keyframes serviceFadeUp {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes serviceHeroCardIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.service-anim-fade {
+  opacity: 0;
+  animation: serviceFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.service-anim-up {
+  opacity: 0;
+  animation: serviceFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.service-anim-delay-1 {
+  animation-delay: 90ms;
+}
+
+.service-anim-delay-2 {
+  animation-delay: 280ms;
+}
+
+.service-anim-delay-3 {
+  animation-delay: 380ms;
+}
+
+.service-anim-delay-4 {
+  animation-delay: 460ms;
+}
+
+.service-anim-card {
+  opacity: 0;
+  animation: serviceHeroCardIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
 }
 
 .service-feature-num {
@@ -2461,6 +2597,11 @@ footer span {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.related-service-card:hover .related-service-thumb img {
+  transform: scale(1.07);
 }
 
 .related-service-copy {
@@ -2543,7 +2684,10 @@ footer span {
     transition: none;
   }
   .word-reveal,
-  .btn-hero {
+  .btn-hero,
+  .service-anim-fade,
+  .service-anim-up,
+  .service-anim-card {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;

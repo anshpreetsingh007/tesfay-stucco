@@ -19,7 +19,6 @@ interface FormState {
 
 interface ContactSectionProps {
   defaultServiceType?: string;
-  disableReveal?: boolean;
 }
 
 function makeInitialForm(defaultServiceType?: string): FormState {
@@ -39,7 +38,6 @@ function makeInitialForm(defaultServiceType?: string): FormState {
 
 export default function ContactSection({
   defaultServiceType,
-  disableReveal = false,
 }: ContactSectionProps) {
   const [form, setForm] = useState<FormState>(() =>
     makeInitialForm(defaultServiceType),
@@ -133,7 +131,7 @@ export default function ContactSection({
       <div className="contact-inner">
         <div className="contact-copy">
           <div className="contact-eyebrow">Our Stucco Services</div>
-          <h2 {...(disableReveal ? {} : { "data-reveal": "" })}>
+          <h2 data-reveal="">
             Tell us about your project and we’ll follow up with an{" "}
             <span className="contact-accent">estimate.</span>
           </h2>

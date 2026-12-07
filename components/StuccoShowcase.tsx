@@ -11,6 +11,7 @@ import ProjectsShowcase from "@/components/ProjectsShowcase";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import { PROJECTS_CONTENT } from "@/data/siteContent";
+import { observeRevealElements } from "@/lib/scrollEffects";
 
 function clamp01(x: number) {
   return Math.max(0, Math.min(1, x));
@@ -242,21 +243,7 @@ export default function StuccoShowcase() {
       }
     };
 
-    const revealTargets = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]"),
-    );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
-    );
-    for (const el of revealTargets) observer.observe(el);
+    const disconnectReveal = observeRevealElements();
 
     wake();
     window.addEventListener("wheel", onWheel, { passive: false });
@@ -267,7 +254,7 @@ export default function StuccoShowcase() {
     window.addEventListener("resize", wake);
 
     return () => {
-      observer.disconnect();
+      disconnectReveal();
       cancelAnimationFrame(rafId);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("pointerdown", cancelWheel);
