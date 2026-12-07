@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FOOTER_CONTENT, CONTACT_CONTENT } from "@/data/siteContent";
 
 export default function Footer() {
@@ -11,9 +12,9 @@ export default function Footer() {
         <div>
           <b>Pages</b>
           {FOOTER_CONTENT.pages.map((page) => (
-            <a key={page.href} href={page.href}>
+            <Link key={page.href} href={page.href}>
               {page.label}
-            </a>
+            </Link>
           ))}
         </div>
         <div>

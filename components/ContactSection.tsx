@@ -17,17 +17,33 @@ interface FormState {
   details: string;
 }
 
-const INITIAL_FORM: FormState = {
-  name: "",
-  email: "",
-  phone: "",
-  serviceType: PROJECT_TYPES[0],
-  location: "",
-  details: "",
-};
+interface ContactSectionProps {
+  defaultServiceType?: string;
+  disableReveal?: boolean;
+}
 
-export default function ContactSection() {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+function makeInitialForm(defaultServiceType?: string): FormState {
+  const validServiceType =
+    defaultServiceType && PROJECT_TYPES.includes(defaultServiceType)
+      ? defaultServiceType
+      : PROJECT_TYPES[0];
+  return {
+    name: "",
+    email: "",
+    phone: "",
+    serviceType: validServiceType,
+    location: "",
+    details: "",
+  };
+}
+
+export default function ContactSection({
+  defaultServiceType,
+  disableReveal = false,
+}: ContactSectionProps) {
+  const [form, setForm] = useState<FormState>(() =>
+    makeInitialForm(defaultServiceType),
+  );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
@@ -103,7 +119,7 @@ export default function ContactSection() {
   };
 
   const handleReset = () => {
-    setForm(INITIAL_FORM);
+    setForm(makeInitialForm(defaultServiceType));
     setSubmittedRef(null);
     setError(null);
   };
@@ -117,7 +133,7 @@ export default function ContactSection() {
       <div className="contact-inner">
         <div className="contact-copy">
           <div className="contact-eyebrow">Our Stucco Services</div>
-          <h2 data-reveal="">
+          <h2 {...(disableReveal ? {} : { "data-reveal": "" })}>
             Tell us about your project and we’ll follow up with an{" "}
             <span className="contact-accent">estimate.</span>
           </h2>

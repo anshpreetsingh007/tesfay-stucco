@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { HERO_CONTENT, IMAGES, NAV_LINKS } from "@/data/siteContent";
 
@@ -23,9 +24,9 @@ export default function Navbar() {
         aria-label="Primary"
         onPointerMove={handlePointerMove}
       >
-        <a
+        <Link
           className="brand-group"
-          href="#hero"
+          href="/#hero"
           aria-label="Tesfay Stucco Inc home"
           onClick={() => setMenuOpen(false)}
         >
@@ -33,12 +34,12 @@ export default function Navbar() {
             <img src={IMAGES.logo} alt="Tesfay Stucco Inc" />
           </span>
           <span className="brand-title">Tesfay Stucco</span>
-        </a>
+        </Link>
         <div className="lg-links">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
           <a className="cta" href={HERO_CONTENT.ctaHref}>
             <span className="cta-full">{HERO_CONTENT.ctaLabel}</span>
@@ -82,13 +83,13 @@ export default function Navbar() {
       {menuOpen && (
         <div className="lg-drawer" role="dialog" aria-label="Mobile navigation">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           <a
             className="drawer-cta"
