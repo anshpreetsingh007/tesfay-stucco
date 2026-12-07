@@ -1017,9 +1017,8 @@ h2.t {
   background: transparent;
 }
 
-.values-heading {
-  margin-left: auto;
-  margin-right: auto;
+h2.t.values-heading {
+  margin: 0 auto 3vh;
   text-align: center;
 }
 
