@@ -69,14 +69,6 @@ export default function AboutSection() {
             />
           ))}
         </div>
-        <div className="facts">
-          {ABOUT_CONTENT.facts.map((fact) => (
-            <div key={fact.title}>
-              <b>{fact.title}</b>
-              <span>{fact.subtitle}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

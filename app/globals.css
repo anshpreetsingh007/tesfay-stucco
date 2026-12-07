@@ -846,32 +846,6 @@ h2.t {
   will-change: transform;
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0;
-  border-top: 3px solid var(--sand);
-  margin-top: 5vh;
-}
-
-#about .facts {
-  width: min(88vw, 900px);
-  text-align: left;
-}
-
-.facts div {
-  padding: 22px 16px 0 0;
-}
-
-.facts b {
-  display: block;
-  font-size: 24px;
-}
-
-.facts span {
-  color: var(--muted);
-}
-
 /* Services */
 #services {
   position: relative;
@@ -1954,20 +1928,6 @@ footer span {
   #cf {
     --cw: clamp(128px, 30vw, 200px);
     height: calc(var(--cw) * 2.15);
-  }
-  #about .facts {
-    width: calc(100% - 12vw);
-  }
-  .facts {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding-top: 20px;
-  }
-  .facts div {
-    padding: 0;
-  }
-  .facts b {
-    font-size: 20px;
   }
   #services {
     padding: 9vh 20px;

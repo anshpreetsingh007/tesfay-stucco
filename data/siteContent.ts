@@ -8,11 +8,6 @@ export interface PromiseWord {
   accent?: boolean;
 }
 
-export interface FactItem {
-  title: string;
-  subtitle: string;
-}
-
 export type ServiceIconName =
   | "home"
   | "building"
@@ -141,11 +136,6 @@ export const ABOUT_CONTENT = {
     IMAGES.multiunitProgress,
     IMAGES.warehouseBays,
   ],
-  facts: [
-    { title: "Commercial", subtitle: "Warehouses and multi-unit" },
-    { title: "Residential", subtitle: "New builds and re-coats" },
-    { title: "Calgary", subtitle: "and surrounding area" },
-  ] satisfies FactItem[],
 };
 
 export const SERVICES_CONTENT = {
