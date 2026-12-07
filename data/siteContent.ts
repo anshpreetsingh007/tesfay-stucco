@@ -60,7 +60,7 @@ export interface ProjectSlide {
 }
 
 export const IMAGES = {
-  logo: "/images/logo.jpg",
+  logo: "/images/logo.png",
   stuccoBg: "/images/stucco-bg.jpg",
   hero: "/images/hero-twilight.jpg",
   warehouseBays: "/images/hero.jpg",

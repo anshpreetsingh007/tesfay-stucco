@@ -130,16 +130,26 @@ export default function ContactSection({
     >
       <div className="contact-inner">
         <div className="contact-copy">
-          <div className="contact-eyebrow">Our Stucco Services</div>
-          <h2 data-reveal="">
+          <div className="contact-eyebrow" data-reveal="">
+            Our Stucco Services
+          </div>
+          <h2 data-reveal="" style={{ transitionDelay: "70ms" }}>
             Tell us about your project and we’ll follow up with an{" "}
             <span className="contact-accent">estimate.</span>
           </h2>
-          <p className="contact-sub">
+          <p
+            className="contact-sub"
+            data-reveal=""
+            style={{ transitionDelay: "140ms" }}
+          >
             Quality stucco finishes for lasting beauty in Calgary and
             surrounding areas.
           </p>
-          <div className="contact-trust">
+          <div
+            className="contact-trust"
+            data-reveal=""
+            style={{ transitionDelay: "220ms" }}
+          >
             <div className="trust-item">
               <svg
                 width="24"
@@ -195,7 +205,12 @@ export default function ContactSection({
           </div>
         </div>
 
-        <div className="quote-card">
+        <div
+          className="quote-card-reveal"
+          data-reveal=""
+          style={{ transitionDelay: "130ms" }}
+        >
+          <div className="quote-card">
           {submittedRef ? (
             <div className="quote-success" role="status">
               <div className="quote-badge" aria-hidden="true">
@@ -346,6 +361,7 @@ export default function ContactSection({
               </button>
             </form>
           )}
+          </div>
         </div>
       </div>
     </section>
