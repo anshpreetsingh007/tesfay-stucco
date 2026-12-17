@@ -983,7 +983,7 @@ h2.t {
   margin-bottom: clamp(28px, 4vw, 48px);
 }
 
-.services-heading {
+h2.t.services-heading {
   max-width: none;
   margin: 0 0 10px;
 }
@@ -1613,7 +1613,7 @@ h2.t.values-heading {
   color: #e5b143;
 }
 
-.faq-heading {
+h2.t.faq-heading {
   max-width: none;
   margin: 0 auto 10px;
   text-align: center;
@@ -1621,7 +1621,7 @@ h2.t.values-heading {
 
 .faq-sub {
   margin: 0 auto;
-  max-width: 44ch;
+  max-width: 56ch;
   color: var(--muted);
   font-size: clamp(15.5px, 1.4vw, 18px);
 }
@@ -2896,7 +2896,7 @@ footer span {
   color: #e5b143;
 }
 
-.service-section-title {
+h2.t.service-section-title {
   max-width: 24ch;
   margin: 0;
   font-size: clamp(28px, 3.6vw, 46px);
