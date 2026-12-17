@@ -1,12 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { HERO_CONTENT, IMAGES, NAV_LINKS } from "@/data/siteContent";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import ServiceIcon from "@/components/ServiceIcon";
+import {
+  HERO_CONTENT,
+  IMAGES,
+  NAV_LINKS,
+  SERVICES_CONTENT,
+} from "@/data/siteContent";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
+  const dropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+
+  const isServiceRoute = pathname?.startsWith("/services");
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setServicesOpen(false);
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const navEl = navRef.current;
@@ -14,6 +42,20 @@ export default function Navbar() {
     const rect = navEl.getBoundingClientRect();
     navEl.style.setProperty("--gx", `${e.clientX - rect.left}px`);
     navEl.style.setProperty("--gy", `${e.clientY - rect.top}px`);
+  };
+
+  const openServicesMenu = () => {
+    if (dropdownTimerRef.current) {
+      clearTimeout(dropdownTimerRef.current);
+      dropdownTimerRef.current = null;
+    }
+    setServicesOpen(true);
+  };
+
+  const closeServicesMenuSoon = () => {
+    dropdownTimerRef.current = setTimeout(() => {
+      setServicesOpen(false);
+    }, 140);
   };
 
   return (
@@ -36,11 +78,75 @@ export default function Navbar() {
           <span className="brand-title">Tesfay Stucco</span>
         </Link>
         <div className="lg-links">
-          {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            if (link.href === "/#services") {
+              return (
+                <div
+                  key={link.href}
+                  className="nav-services-wrap"
+                  onMouseEnter={openServicesMenu}
+                  onMouseLeave={closeServicesMenuSoon}
+                >
+                  <Link
+                    href={link.href}
+                    className={`nav-link-services${isServiceRoute ? " is-active" : ""}`}
+                    aria-expanded={servicesOpen}
+                    aria-haspopup="true"
+                  >
+                    <span>{link.label}</span>
+                    <svg
+                      className={`nav-chevron${servicesOpen ? " is-open" : ""}`}
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </Link>
+                  {servicesOpen && (
+                    <div
+                      className="nav-dropdown"
+                      role="menu"
+                      aria-label="Services submenu"
+                    >
+                      {SERVICES_CONTENT.items.map((service) => {
+                        const activeItem = pathname === service.href;
+                        return (
+                          <Link
+                            key={service.slug}
+                            href={service.href}
+                            role="menuitem"
+                            className={`nav-dropdown-item${activeItem ? " is-active" : ""}`}
+                            onClick={() => setServicesOpen(false)}
+                          >
+                            <span className="nav-dropdown-icon" aria-hidden="true">
+                              <ServiceIcon name={service.icon} />
+                            </span>
+                            <span className="nav-dropdown-copy">
+                              <strong>{service.title}</strong>
+                              <small>{service.description}</small>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <Link key={link.href} href={link.href}>
+                {link.label}
+              </Link>
+            );
+          })}
           <a className="cta" href={HERO_CONTENT.ctaHref}>
             <span className="cta-full">{HERO_CONTENT.ctaLabel}</span>
             <span className="cta-short">Quote</span>
@@ -91,6 +197,18 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <div className="drawer-services" aria-label="Service pages">
+            {SERVICES_CONTENT.items.map((service) => (
+              <Link
+                key={service.slug}
+                href={service.href}
+                className={`drawer-service-link${pathname === service.href ? " is-active" : ""}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {service.title}
+              </Link>
+            ))}
+          </div>
           <a
             className="drawer-cta"
             href={HERO_CONTENT.ctaHref}

@@ -4,11 +4,13 @@ import { PROJECTS_CONTENT } from "@/data/siteContent";
 interface ProjectsShowcaseProps {
   sectionRef: RefObject<HTMLElement | null>;
   activeIndex: number;
+  onSelectSlide: (index: number) => void;
 }
 
 export default function ProjectsShowcase({
   sectionRef,
   activeIndex,
+  onSelectSlide,
 }: ProjectsShowcaseProps) {
   const activeSlide =
     PROJECTS_CONTENT.slides[activeIndex] ?? PROJECTS_CONTENT.slides[0];
@@ -32,8 +34,32 @@ export default function ProjectsShowcase({
             ))}
           </div>
           <div id="pl">
-            <div id="pnum" key={`num-${activeSlide.number}`} className="swap">
-              {activeSlide.number}
+            <div className="proj-top">
+              <div id="pnum" key={`num-${activeSlide.number}`} className="swap">
+                {activeSlide.number}
+              </div>
+              <div
+                className="proj-nav"
+                role="tablist"
+                aria-label="Project slides"
+              >
+                {PROJECTS_CONTENT.slides.map((slide, index) => {
+                  const isActive = index === activeIndex;
+                  return (
+                    <button
+                      key={slide.number}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`View project ${slide.number}: ${slide.title}`}
+                      className={`proj-pill${isActive ? " is-active" : ""}`}
+                      onClick={() => onSelectSlide(index)}
+                    >
+                      <span>{slide.number}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             <div key={`copy-${activeSlide.number}`} className="swap">
               <h3 id="pt">{activeSlide.title}</h3>

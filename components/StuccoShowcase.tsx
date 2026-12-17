@@ -8,6 +8,7 @@ import ServicesSection from "@/components/ServicesSection";
 import ValuesTimeline from "@/components/ValuesTimeline";
 import BeforeAfterSection from "@/components/BeforeAfterSection";
 import ProjectsShowcase from "@/components/ProjectsShowcase";
+import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import { PROJECTS_CONTENT } from "@/data/siteContent";
@@ -265,6 +266,20 @@ export default function StuccoShowcase() {
     };
   }, []);
 
+  const handleSelectProject = (index: number) => {
+    const pj = projRef.current;
+    if (!pj) return;
+    const rect = pj.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollable = Math.max(1, pj.offsetHeight - window.innerHeight);
+    const slideCount = PROJECTS_CONTENT.slides.length;
+    const targetProgress = (index + 0.15) / slideCount;
+    window.scrollTo({
+      top: sectionTop + scrollable * Math.min(0.98, Math.max(0, targetProgress)),
+      behavior: "smooth",
+    });
+  };
+
   return (
     <>
       <HeroSection
@@ -282,7 +297,12 @@ export default function StuccoShowcase() {
       <ServicesSection />
       <ValuesTimeline timelineRef={timelineRef} fillRef={timelineFillRef} />
       <BeforeAfterSection />
-      <ProjectsShowcase sectionRef={projRef} activeIndex={activeProject} />
+      <ProjectsShowcase
+        sectionRef={projRef}
+        activeIndex={activeProject}
+        onSelectSlide={handleSelectProject}
+      />
+      <FaqSection />
       <ContactSection />
       <Footer />
     </>

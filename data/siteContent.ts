@@ -26,6 +26,11 @@ export interface ServiceProcessStep {
   description: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface ServiceItem {
   slug: string;
   title: string;
@@ -606,6 +611,35 @@ export const PROJECTS_CONTENT = {
   ] satisfies ProjectSlide[],
 };
 
+export const FAQ_CONTENT = {
+  eyebrow: "Common Questions",
+  headingPrefix: "Stucco",
+  headingAccent: "answers.",
+  subtitle: "What Calgary homeowners and builders ask before starting.",
+  items: [
+    {
+      question: "Acrylic vs. conventional stucco — which holds up better in Calgary?",
+      answer:
+        "Both perform well when the drainage plane and base coat are installed properly. Elastomeric acrylic finishes offer superior hairline-crack flexibility and UV colour stability through rapid Calgary chinook freeze-thaw swings, while traditional cement stucco delivers classic texture and rock-hard surface durability.",
+    },
+    {
+      question: "Can you install or repair stucco during colder shoulder months?",
+      answer:
+        "Yes. When overnight lows drop below curing temperatures, we hoard and heat active elevations with insulated tarps so adhesives, base coats, and finish textures cure to full manufacturer strength.",
+    },
+    {
+      question: "Will a stucco patch or hail repair match my existing wall?",
+      answer:
+        "We carefully match aggregate size, float or knockdown pattern, and tint pigment on every repair. Where years of sun exposure have weathered the original wall, we also offer seamless corner-to-corner acrylic overcoats.",
+    },
+    {
+      question: "What areas outside Calgary do you serve?",
+      answer:
+        "Along with residential and commercial projects across Calgary, our crews regularly service Airdrie, Cochrane, Okotoks, Chestermere, and nearby acreages.",
+    },
+  ] satisfies FaqItem[],
+};
+
 export const CONTACT_CONTENT = {
   heading: "Ready to finish your wall?",
   ctaLabel: "Request a quote",
@@ -616,10 +650,13 @@ export const CONTACT_CONTENT = {
 export const FOOTER_CONTENT = {
   brand: "Tesfay Stucco Inc",
   tagline: "Quality stucco. Solid finish.",
+  serviceAreas: "Calgary · Airdrie · Cochrane · Okotoks · Chestermere",
   pages: [
     { href: "/#about", label: "About" },
     { href: "/#services", label: "Services" },
     { href: "/#proj", label: "Projects" },
+    { href: "/#faq", label: "FAQ" },
+    { href: "/#contact", label: "Request a quote" },
   ] satisfies NavLinkItem[],
   location: "Calgary, Alberta",
   copyright: "© 2026 Tesfay Stucco Inc",
