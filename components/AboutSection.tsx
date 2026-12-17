@@ -54,6 +54,11 @@ export default function AboutSection() {
   return (
     <section id="about">
       <div className="stage">
+        <div className="section-divider" aria-hidden="true">
+          <span className="section-divider-line" />
+          <span className="section-divider-diamond" />
+          <span className="section-divider-line is-right" />
+        </div>
         <h2 className="t" data-reveal="">
           {ABOUT_CONTENT.heading}
         </h2>
@@ -68,6 +73,16 @@ export default function AboutSection() {
               style={{ backgroundImage: `url(${src})` }}
             />
           ))}
+        </div>
+        <div className="section-bridge" data-reveal="">
+          <div className="section-divider" aria-hidden="true">
+            <span className="section-divider-line" />
+            <span className="section-divider-diamond" />
+            <span className="section-divider-line is-right" />
+          </div>
+          <p className="section-bridge-text">
+            Crafted for Alberta seasons — residential, commercial &amp; custom finishes.
+          </p>
         </div>
       </div>
     </section>

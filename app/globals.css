@@ -763,7 +763,7 @@ a:focus-visible,
   height: auto;
   display: grid;
   place-items: center;
-  padding: 12vh 7vw 4vh;
+  padding: 10vh 7vw 3vh;
   background: radial-gradient(70% 55% at 50% 48%,
       rgba(201, 163, 107, 0.1),
       transparent 74%);
@@ -923,8 +923,57 @@ h2.t {
 
 /* About & 3D Curved Marquee */
 #about {
-  padding: 4vh 0 4vh;
+  padding: 2vh 0 2vh;
   background: transparent;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(84vw, 560px);
+  margin: 0 auto 22px;
+}
+
+.section-divider-line {
+  flex: 1 1 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229, 177, 67, 0.72));
+}
+
+.section-divider-line.is-right {
+  background: linear-gradient(90deg, rgba(229, 177, 67, 0.72), transparent);
+}
+
+.section-divider-diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #e5b143;
+  box-shadow: 0 0 12px rgba(229, 177, 67, 0.7);
+  flex-shrink: 0;
+}
+
+.section-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6vw 0;
+}
+
+.section-bridge .section-divider {
+  margin-bottom: 12px;
+}
+
+.section-bridge-text {
+  margin: 0;
+  font-size: clamp(13px, 1.25vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(229, 177, 67, 0.9);
+  text-align: center;
 }
 
 #about .stage {
@@ -939,18 +988,18 @@ h2.t {
 }
 
 #about h2 {
-  margin: 0 auto 1.8vh;
+  margin: 0 auto 1.6vh;
 }
 
 #about .lead {
-  margin: 0 auto 2.5vh;
+  margin: 0 auto 2vh;
 }
 
 #cf {
   --cw: clamp(110px, 10.4vw, 260px);
   position: relative;
   width: 100%;
-  height: calc(var(--cw) * 2.05);
+  height: calc(var(--cw) * 1.72);
   perspective: 1000px;
   overflow: hidden;
 }
@@ -971,7 +1020,7 @@ h2.t {
 #services {
   position: relative;
   background: transparent;
-  padding: 7vh 5vw 10vh;
+  padding: 5vh 5vw 9vh;
 }
 
 .services-wrap {
@@ -2383,7 +2432,7 @@ footer span {
   }
 
   #words .stage {
-    padding: 84px 6vw 24px;
+    padding: 64px 6vw 16px;
   }
 
   #words p {
@@ -2392,7 +2441,7 @@ footer span {
 
   .words-actions {
     margin-top: 26px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
     gap: 12px;
   }
 
@@ -2401,12 +2450,23 @@ footer span {
   }
 
   .words-pillars {
-    gap: 8px 14px;
+    gap: 8px 10px;
     font-size: 11px;
   }
 
+  .words-pillars span:not(:last-child)::after {
+    display: none;
+  }
+
+  .words-pillars span {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 177, 67, 0.28);
+    background: rgba(20, 17, 14, 0.34);
+  }
+
   #about {
-    padding: 5vh 0 4vh;
+    padding: 16px 0 18px;
   }
 
   #about h2 {
@@ -2421,11 +2481,16 @@ footer span {
 
   #cf {
     --cw: clamp(128px, 30vw, 200px);
-    height: calc(var(--cw) * 2.05);
+    height: calc(var(--cw) * 1.65);
+  }
+
+  .section-bridge-text {
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
   }
 
   #services {
-    padding: 6vh 20px 8vh;
+    padding: 28px 20px 56px;
   }
 
   .services-grid {
