@@ -17,12 +17,55 @@ export default function Navbar() {
   const dropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeHash, setActiveHash] = useState<string>("");
 
   const isServiceRoute = pathname?.startsWith("/services");
 
   useEffect(() => {
     setMenuOpen(false);
     setServicesOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveHash("");
+      return;
+    }
+
+    const trackedIds = ["services", "proj", "footer"];
+    const sections = trackedIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const current = trackedIds.find((id) => visible.has(id));
+        setActiveHash(current ? `/#${current}` : "");
+      },
+      { rootMargin: "-35% 0px -30% 0px", threshold: 0.01 },
+    );
+
+    for (const el of sections) observer.observe(el);
+    return () => observer.disconnect();
   }, [pathname]);
 
   useEffect(() => {
@@ -62,7 +105,7 @@ export default function Navbar() {
     <div className="nav-shell">
       <nav
         ref={navRef}
-        className="lg-nav dark"
+        className={`lg-nav dark${scrolled ? " is-scrolled" : ""}`}
         aria-label="Primary"
         onPointerMove={handlePointerMove}
       >
@@ -89,7 +132,7 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className={`nav-link-services${isServiceRoute ? " is-active" : ""}`}
+                    className={`nav-link-services${isServiceRoute || activeHash === link.href ? " is-active" : ""}`}
                     aria-expanded={servicesOpen}
                     aria-haspopup="true"
                   >
@@ -142,7 +185,11 @@ export default function Navbar() {
             }
 
             return (
-              <Link key={link.href} href={link.href}>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={activeHash === link.href ? "is-active" : undefined}
+              >
                 {link.label}
               </Link>
             );

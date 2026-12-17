@@ -82,7 +82,7 @@ export const IMAGES = {
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { href: "/#about", label: "About" },
+  { href: "/#footer", label: "About" },
   { href: "/#services", label: "Services" },
   { href: "/#proj", label: "Projects" },
 ];
@@ -652,7 +652,7 @@ export const FOOTER_CONTENT = {
   tagline: "Quality stucco. Solid finish.",
   serviceAreas: "Calgary · Airdrie · Cochrane · Okotoks · Chestermere",
   pages: [
-    { href: "/#about", label: "About" },
+    { href: "/#footer", label: "About" },
     { href: "/#services", label: "Services" },
     { href: "/#proj", label: "Projects" },
     { href: "/#faq", label: "FAQ" },

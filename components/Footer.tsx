@@ -2,15 +2,19 @@ import Link from "next/link";
 import {
   FOOTER_CONTENT,
   CONTACT_CONTENT,
+  IMAGES,
   SERVICES_CONTENT,
 } from "@/data/siteContent";
 
 export default function Footer() {
   return (
-    <footer>
+    <footer id="footer">
       <div className="footer-grid">
         <div>
-          <b>{FOOTER_CONTENT.brand}</b>
+          <div className="footer-brand">
+            <img src={IMAGES.logo} alt="" aria-hidden="true" />
+            <b>{FOOTER_CONTENT.brand}</b>
+          </div>
           <span>{FOOTER_CONTENT.tagline}</span>
           <span className="footer-areas">{FOOTER_CONTENT.serviceAreas}</span>
         </div>
