@@ -17,7 +17,6 @@ export default function Navbar() {
   const dropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState<string>("");
 
   const isServiceRoute = pathname?.startsWith("/services");
@@ -26,15 +25,6 @@ export default function Navbar() {
     setMenuOpen(false);
     setServicesOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -105,7 +95,7 @@ export default function Navbar() {
     <div className="nav-shell">
       <nav
         ref={navRef}
-        className={`lg-nav dark${scrolled ? " is-scrolled" : ""}`}
+        className="lg-nav dark"
         aria-label="Primary"
         onPointerMove={handlePointerMove}
       >
